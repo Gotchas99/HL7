@@ -27,11 +27,11 @@ BaselineOfHL7 >> baseline: spec [
 		spec
 			package: #HL7
 			with: [
-			spec requires: #( 'XMLParser' 'NeoJSON' 'NeoConsole' 'Bootstrap5'  ) ].
+			spec requires: #( 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole' 'Bootstrap5'  ) ].
 		spec
 			group: 'default' with: #( 'HL7' );
 			group: 'deps'
-			with: #( 'XMLParser' 'NeoJSON' 'NeoConsole' 'Bootstrap5'  ) ]
+			with: #( 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole' 'Bootstrap5'  ) ]
 		"
 		baseline: 'SQLite3'
 			with: [ spec repository: 'github://pharo-rdbms/Pharo-SQLite3/src' ];
