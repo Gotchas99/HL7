@@ -9,7 +9,7 @@ Class {
 BaselineOfHL7 >> baseline: spec [
 
 	<baseline>
-	spec for: #common do: [  
+	spec for: #common do: [
 			spec
 				baseline: 'NeoJSON' with: [ spec repository: 'github://svenvc/NeoJSON/repository' ];
 				baseline: 'NeoCSV' with: [ spec repository: 'github://svenvc/NeoCSV/repository' ];
@@ -18,12 +18,12 @@ BaselineOfHL7 >> baseline: spec [
 				baseline: 'XMLParser' with: [ spec repository: 'github://pharo-contributions/XML-XMLParser/src' ];
 				baseline: 'Teapot' with: [
 						spec
-							repository: 'github://zeroflag/Teapot:v{XX}/source';
+							repository: 'github://zeroflag/Teapot:master/source';
 							loads: #( 'Deployment' ) ];
 				baseline: 'Tealight' with: [ spec repository: 'github://astares/Tealight:main/src' ].
 			spec package: #HL7 with: [ spec requires: #( 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole' 'Bootstrap5' ) ].
 			spec
-				group: 'default' with: #( 'HL7' ); 
+				group: 'default' with: #( 'HL7' );
 				group: 'interactive' with: #( 'default' 'TeaLight' );
 				group: 'deps' with: #( 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole' 'Teapot' 'Bootstrap5' ) ]
 ]
