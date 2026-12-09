@@ -13,7 +13,8 @@ Class {
 
 { #category : 'accessing' }
 AdAuthenticator class >> host: aString [
-	^ self new setHost: aString
+
+	^ self host: aString port:636 useTls:true.
 ]
 
 { #category : 'as yet unclassified' }
@@ -66,6 +67,7 @@ AdAuthenticator >> openStream [
 
 { #category : 'as yet unclassified' }
 AdAuthenticator >> openTlsStream [
+
 	| address socket stream |
 	address := NetNameResolver addressForName: host.
 	socket := Socket newTCP.
@@ -73,7 +75,8 @@ AdAuthenticator >> openTlsStream [
 	stream := ZdcSecureSocketStream on: socket.
 	stream timeout: 10.
 	stream sslSession serverName: host.
-	stream sslSession certificateName: 'datahub-poc.vgregion.se'.
+	OSPlatform current isWindows
+		ifTrue: [ stream sslSession certificateName: 'datahub-poc.vgregion.se'. ].	
 	stream connect.
 	^ stream
 ]
