@@ -16,7 +16,8 @@ Class {
 
 { #category : 'initialization' }
 H7Segment class >> fieldCat [
-^fieldCat
+
+	^ fieldCat ifNil:[ #(  )]
 ]
 
 { #category : 'field definition' }
@@ -42,8 +43,8 @@ H7Segment class >> on: aString config: aConf [
 H7Segment class >> segmentFromLine: aSegLine [
 
 	| code |
-	code := ($| split: aSegLine) first trimmed .
-	^ self allSubclasses detect: [ :c | c name = code asSymbol ]ifNone:[Error signal: ('Not found segment:',code)]
+	code := ($| split: aSegLine) first trimBoth.
+	^ self allSubclasses detect: [ :c | c name = code asSymbol ] ifNone: [ Error signal: 'Not found segment:' , code ]
 ]
 
 { #category : 'accessing' }

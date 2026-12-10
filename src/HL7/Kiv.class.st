@@ -9,7 +9,7 @@ Class {
 	#tag : 'FHIR'
 }
 
-{ #category : 'as yet unclassified' }
+{ #category : 'location' }
 Kiv >> createLocFromKiv: e [
 
 	| loc |
@@ -20,7 +20,18 @@ Kiv >> createLocFromKiv: e [
 	^ loc
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'org' }
+Kiv >> createOrgFromKiv: e [
+
+	| loc |
+	loc := FhirOrganization new.
+	loc name: (e at: #orgnamn ifAbsent: [ e at: 'oushort' ]).
+	loc alias: (e at: 'oushort' ifAbsent: [ '' ]).
+	loc hsaid: (e at: #hsaid_pk).
+	^ loc
+]
+
+{ #category : 'location' }
 Kiv >> enterLocations [
 
 	| kiv locs |
@@ -32,6 +43,18 @@ Kiv >> enterLocations [
 	client := nil
 ]
 
+{ #category : 'org' }
+Kiv >> enterOrganizations [
+
+	| kiv orgs |
+	client := self fhirClient.
+	client addPath: { 'Organization' }.
+	kiv := self readFile.
+	orgs := kiv collect: [ :k | self createOrgFromKiv: k ].
+	orgs do: [ :o | self storeOrganization: o ].
+	client := nil 
+]
+
 { #category : 'private' }
 Kiv >> fhirClient [
 
@@ -39,9 +62,9 @@ Kiv >> fhirClient [
 	base := 'http://vgas5954.vgregion.se:8082/fhir/'.
 	cl := ZnClient new url: base.
 	cl
-		forJsonREST;
-		enforceHttpSuccess: true;
-		logToTranscript.
+		forJsonREST; 
+		enforceHttpSuccess: true.
+	cl logToTranscript.
 	^ cl
 ]
 
@@ -59,7 +82,7 @@ Kiv >> readFile [
 	^ csv
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'location' }
 Kiv >> storeLocation: loc [
 
 	
@@ -67,4 +90,11 @@ Kiv >> storeLocation: loc [
 	client contents: loc asDictionary.
 	client post.
 	
+]
+
+{ #category : 'org' }
+Kiv >> storeOrganization: org [
+
+	client contents: org asDictionary.
+	client post
 ]

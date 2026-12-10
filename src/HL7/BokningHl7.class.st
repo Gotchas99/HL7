@@ -21,7 +21,7 @@ BokningHl7 >> createAppt: h7 [
 	appt endTime: ((h7 segment: #TQ1) at: 8) last.
 	appt addPatient: h7 pid patientId displayName: nil.
 	f3 := ((h7 segment: 'PV1') at: 3) last.
-	appt addLocation: (f3 at: 1) displayName: ''.
+	appt addOrganization: (f3 at: 1) displayName: ''.
 	^ appt
 ]
 

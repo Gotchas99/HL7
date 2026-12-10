@@ -6,6 +6,7 @@ Class {
 		'endTime',
 		'status',
 		'participants',
+		'contained',
 		'bookingApp',
 		'bookingId'
 	],
@@ -28,6 +29,27 @@ FhirAppointment >> addLocation: aHsaId displayName: aString [
 	dict at: #status put: #accepted.
 	participants add: dict.
 	^ dict
+]
+
+{ #category : 'adding' }
+FhirAppointment >> addOrganization: aHsaId displayName: aString [
+
+	| actor dict providedBy cont |
+	actor := Dictionary new.
+	actor at: #reference put: '#hs1'.
+	"aString isEmptyOrNil ifFalse: [ actor at: #display put: aString ]."
+	dict := Dictionary new.
+	dict at: #actor put: actor.
+	dict at: #status put: #accepted.
+	participants add: dict.
+
+	providedBy := Dictionary new.
+	providedBy at: #reference put: 'Organization?identifier=urn:oid:1.2.752.29.4.19|' , aHsaId.
+	cont := Dictionary new.
+	cont at: #resourceType put: #HealthcareService.
+	cont at: #id put: 'hs1'.
+	cont at: #providedBy put: cont.
+	contained add: cont
 ]
 
 { #category : 'adding' }
@@ -103,7 +125,8 @@ FhirAppointment >> endTime: aDateAndTime [
 FhirAppointment >> initialize [
 
 	super initialize.
-	participants:=OrderedCollection new.
+	participants := OrderedCollection new.
+	contained  := OrderedCollection new	
 ]
 
 { #category : 'accessing' }

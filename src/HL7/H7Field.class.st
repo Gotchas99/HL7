@@ -58,8 +58,8 @@ H7Field >> last [
 { #category : 'instance creation' }
 H7Field >> on: aString [
 
-	txt := aString trimmed.
-	comps := txt trimmed splitOn: $^
+	txt := aString trimBoth.
+	comps := txt trimBoth splitOn: $^
 ]
 
 { #category : 'printing' }

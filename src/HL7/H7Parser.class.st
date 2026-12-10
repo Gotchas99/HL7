@@ -32,7 +32,7 @@ H7Parser >> extractConfig [
 { #category : 'instance creation' }
 H7Parser >> on: aString [
 
-	txt := aString trimmed
+	txt := aString trimBoth
 ]
 
 { #category : 'instance creation' }

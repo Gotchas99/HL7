@@ -28,3 +28,10 @@ ManifestHL7 class >> ruleExtraBlockRuleV1FalsePositive [
 ManifestHL7 class >> ruleReCollectionAtCollectionSizeRuleV1FalsePositive [
 	^ #(#(#(#RGMethodDefinition #(#H7Field #last #false)) #'2023-08-10T08:26:49.638+02:00') )
 ]
+
+{ #category : 'code-critics' }
+ManifestHL7 class >> ruleUncommonMessageSendRuleV1FalsePositive [
+
+	<ignoreForCoverage>
+	^ #(#(#(#RGMethodDefinition #(#BokningsApi #start #false)) #'2026-12-09T16:05:53.591+01:00') )
+]

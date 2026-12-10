@@ -1,0 +1,71 @@
+Class {
+	#name : 'FhirOrganization',
+	#superclass : 'FhirResource',
+	#instVars : [
+		'name',
+		'alias',
+		'hsaid'
+	],
+	#category : 'HL7-FHIR',
+	#package : 'HL7',
+	#tag : 'FHIR'
+}
+
+{ #category : 'accessing' }
+FhirOrganization >> alias [
+
+	^ alias
+]
+
+{ #category : 'accessing' }
+FhirOrganization >> alias: anObject [
+
+	alias := anObject
+]
+
+{ #category : 'accessing' }
+FhirOrganization >> asDictionary [
+
+	| dict |
+	dict := super asDictionary.
+	dict
+		at: #name put: self name;
+		at: #alias put: alias;
+		at: #identifier put: self hsaIdentifier.
+	^ dict
+]
+
+{ #category : 'accessing' }
+FhirOrganization >> hsaIdentifier [
+
+	| dict |
+	dict := Dictionary new.
+	dict
+		at: #system put: 'urn:oid:1.2.752.29.4.19';
+		at: #value put: hsaid.
+	^ dict
+]
+
+{ #category : 'accessing' }
+FhirOrganization >> hsaid [
+
+	^ hsaid
+]
+
+{ #category : 'accessing' }
+FhirOrganization >> hsaid: anObject [
+
+	hsaid := anObject
+]
+
+{ #category : 'accessing' }
+FhirOrganization >> name [
+
+	^ name
+]
+
+{ #category : 'accessing' }
+FhirOrganization >> name: anObject [
+
+	name := anObject
+]
