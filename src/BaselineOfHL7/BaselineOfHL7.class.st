@@ -30,16 +30,17 @@ BaselineOfHL7 >> baseline: spec [
 				" spec baseline: 'Tealight' with: [ spec repository: 'github://astares/Tealight:main/src' ]."
 				
 			spec
-			package: 'Tealight' with: [
-				spec
-					repository: 'github://astares/Tealight:main/src';
-					requires: #( 'Teapot' ) ].	
-			spec package: #HL7 with: [ spec requires: #( 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole'  'Tealight' 'Bootstrap5' ) ].
+				package: 'Tealight-Web-Tools' with: [
+					spec
+						repository: 'github://astares/Tealight:main/src';
+						requires: #( 'Teapot' ) ].	
+
+			"requires group 'deps'"
+			spec package: #HL7 with: [ spec requires: #( 'deps' ) ].
 			
 			spec
 				group: 'default' with: #( 'HL7' );
-				group: 'interactive' with: #( 'default' 'Tealight' );
-				group: 'deps' with: #( 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole'  'Tealight' 'Bootstrap5' ) ]
+				group: 'deps' with: #( 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole'  'Tealight-Web-Tools' 'Seaside3' 'Bootstrap5' ) ]
 ]
 
 { #category : 'as yet unclassified' }
