@@ -14,6 +14,10 @@ BaselineOfHL7 >> baseline: spec [
 				baseline: 'NeoJSON' with: [ spec repository: 'github://svenvc/NeoJSON/repository' ];
 				baseline: 'NeoCSV' with: [ spec repository: 'github://svenvc/NeoCSV/repository' ];
 				baseline: 'NeoConsole' with: [ spec repository: 'github://svenvc/NeoConsole/src' ];
+				baseline: 'Grease' with: [
+					spec
+						repository: 'github://SeasideSt/Grease:v1.19.x/repository';
+						loads: #( 'Core' 'Core Tests' ) ];
 				baseline: 'Seaside3' with: [
 					spec
 						repository: 'github://SeasideSt/Seaside:master/repository';
@@ -40,7 +44,7 @@ BaselineOfHL7 >> baseline: spec [
 			
 			spec
 				group: 'default' with: #( 'HL7' );
-				group: 'deps' with: #( 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole'  'Tealight-Web-Tools' 'Seaside3' 'Bootstrap5' ) ]
+				group: 'deps' with: #( 'Grease' 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole'  'Tealight-Web-Tools' 'Seaside3' 'Bootstrap5' ) ]
 ]
 
 { #category : 'as yet unclassified' }
