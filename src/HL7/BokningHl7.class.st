@@ -17,8 +17,8 @@ BokningHl7 >> createAppt: h7 [
 	appt status: 'booked'.
 	appt bookingApp: h7 msh sendingApplicationUID.
 	appt bookingId: ((h7 segment: #sch) at: 2) last txt.
-	appt startTime: ((h7 segment: #TQ1) at: 7) last.
-	appt endTime: ((h7 segment: #TQ1) at: 8) last.
+	appt startTime: ((h7 segment: #TQ1) at: 7) last dateValue .
+	appt endTime: ((h7 segment: #TQ1) at: 8) last dateValue .
 	appt addPatient: h7 pid patientId displayName: nil.
 	f3 := ((h7 segment: 'PV1') at: 3) last.
 	appt addOrganization: (f3 at: 1) displayName: ''.
@@ -30,11 +30,10 @@ BokningHl7 >> enterAppointmentWorker [
 
 	| siu apps |
 	client := self fhirClient.
-	client addPath: { 'Location' }.
+	client addPath: { 'Appointment' }.
 	siu := self readFile.
 	apps := siu collect: [ :e | self createAppt: e ].
-	apps do: [ :a | 
-		self storeApp: a ].
+	apps do: [ :a | self storeApp: a ].
 	client := nil
 ]
 
@@ -42,22 +41,21 @@ BokningHl7 >> enterAppointmentWorker [
 BokningHl7 >> enterAppointments [
 
 	| loader |
-	loader := [ self enterAppointmentWorker  ]
-	forkAt: Processor userBackgroundPriority
-	named: 'FHIR load'.
+	loader := [ self enterAppointmentWorker ] forkAt: Processor userBackgroundPriority named: 'FHIR Appt load'
 ]
 
 { #category : 'private' }
 BokningHl7 >> fhirClient [
 
-	| base cl |
+	^FhirServer poc fhirClient .
+	"| base cl |
 	base := 'http://vgas5954.vgregion.se:8082/fhir/'.
 	cl := ZnClient new url: base.
 	cl
 		forJsonREST;
 		enforceHttpSuccess: true;
 		logToTranscript.
-	^ cl
+	^ cl"
 ]
 
 { #category : 'content' }

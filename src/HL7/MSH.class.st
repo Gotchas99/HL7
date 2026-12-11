@@ -26,7 +26,7 @@ MSH >> isPCD [
 	^fld isPCD
 ]
 
-{ #category : 'testing' }
+{ #category : 'accessing' }
 MSH >> msgTimestamp [
 
 	| fld |
@@ -34,7 +34,7 @@ MSH >> msgTimestamp [
 	^ fld
 ]
 
-{ #category : 'testing' }
+{ #category : 'accessing' }
 MSH >> msgType [
 
 	^ (self at: 9) last at: 3
@@ -43,17 +43,12 @@ MSH >> msgType [
 { #category : 'parsing' }
 MSH >> parseFields: pieces [
 
-	| tmp fsep fld |
-	pieces add: '|' beforeIndex:2.
+	| tmp  fld |
+	pieces add: '|' beforeIndex: 2.
 	tmp := super parseFields: pieces.
-	"fsep := { 
-		        1.
-		        'Field separator'.
-		        (txt at: 4) asString }.
-	tmp addFirst: fsep."
-	tmp := tmp withIndexCollect: [ :each :index | 
-		fld := self class fieldCat at: index ifAbsent: [ '***' ].
-		       Array with: index with: fld with: each third ].
+	tmp := tmp withIndexCollect: [ :each :index |
+			       fld := self class fieldCat at: index ifAbsent: [ '***' ].
+			       Array with: index with: fld with: each third ].
 	^ tmp
 ]
 
@@ -63,7 +58,7 @@ MSH >> printOn: aStream [
 	aStream << 'MSH (Message header): ' << self trigger
 ]
 
-{ #category : 'testing' }
+{ #category : 'accessing' }
 MSH >> profileOid [
 
 	| fld |
@@ -71,13 +66,13 @@ MSH >> profileOid [
 	^ fld at:3
 ]
 
-{ #category : 'testing' }
+{ #category : 'accessing' }
 MSH >> sendingApplication [
 
 	^ (self at: 3)  last at:1
 ]
 
-{ #category : 'testing' }
+{ #category : 'accessing' }
 MSH >> sendingApplicationUID [
 
 	^ (self at: 3) last at: 2

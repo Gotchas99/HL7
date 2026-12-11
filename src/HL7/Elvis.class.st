@@ -10,12 +10,12 @@ Class {
 Elvis >> createApptFromElvis: e [
 
 	| appt |
-	appt:= FhirAppointment new.
-	appt startTime: (e at:#inskrivningstid).
-appt duration: (e at:'tidsåtgång').
-appt addPatient: (e at:#personnummer) displayName: nil.
-appt addLocation:(e at:#HSA_ID_team) displayName: (e at:#team_klartext).
-^appt
+	appt := FhirAppointment new.
+	appt startTime:( DateAndTime fromString:(e at: #inskrivningstid) ).
+	appt duration: (e at: 'tidsåtgång').
+	appt addPatient: (e at: #personnummer) displayName: nil.
+	appt addOrganization: (e at: #HSA_ID_team) displayName: (e at: #team_klartext).
+	^ appt
 ]
 
 { #category : 'as yet unclassified' }
@@ -60,6 +60,7 @@ Elvis >> readFile [
 Elvis >> readFileHL7 [
 
 	| fld file tmp |
+	self deprecated: 'använd BokningHl7 istället'.
 	fld := 'C:\Users\chras8\OneDrive - Västra Götalandsregionen\VGR DataHub - Dokument\General\02 PoC\Aktiva\Bokning\Arbetsmaterial\Testdata'
 		       asFileReference.
 	file := fld / 'HL7_SIU_Demo.txt'.

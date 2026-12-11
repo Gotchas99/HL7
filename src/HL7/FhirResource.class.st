@@ -1,6 +1,9 @@
 Class {
 	#name : 'FhirResource',
 	#superclass : 'Object',
+	#instVars : [
+		'profile'
+	],
 	#category : 'HL7-FHIR',
 	#package : 'HL7',
 	#tag : 'FHIR'
@@ -10,13 +13,14 @@ Class {
 FhirResource >> asDictionary [
 
 	| dict |
-	dict:= Dictionary new.
-	dict at:#resourceType put: self resourceType .
-	^dict
+	dict := Dictionary new. 
+	dict at: #resourceType put: self resourceType.
+	dict at: #meta put: {(#profile -> { self profile })} asDictionary.
+	^ dict
 ]
 
 { #category : 'converting' }
-FhirResource >> asJSON [
+FhirResource >> asJson [
 
 	| dict |
 	dict := self asDictionary.
@@ -27,6 +31,12 @@ FhirResource >> asJSON [
 FhirResource >> initialize [
 
 	super initialize.
+]
+
+{ #category : 'accessing' }
+FhirResource >> profile [
+
+	^profile ifNil:[ 'https://fhir.vgregion.se/ig/scheduling/StructureDefinition/VGRSchedulingAppointment']
 ]
 
 { #category : 'accessing' }

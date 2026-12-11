@@ -48,7 +48,7 @@ FhirAppointment >> addOrganization: aHsaId displayName: aString [
 	cont := Dictionary new.
 	cont at: #resourceType put: #HealthcareService.
 	cont at: #id put: 'hs1'.
-	cont at: #providedBy put: cont.
+	cont at: #providedBy put: providedBy.
 	contained add: cont
 ]
 
@@ -73,15 +73,15 @@ FhirAppointment >> addPatient: personNr displayName: aString [
 { #category : 'converting' }
 FhirAppointment >> asDictionary [
 
-	| dict  |
+	| dict |
 	dict := super asDictionary.
 	dict
 		at: #status put: self status;
 		at: #start put: startTime;
 		at: #end put: endTime;
+		at: #contained put:contained;
 		at: #participant put: participants.
-	bookingId ifNotNil: [ :x |
-	dict	at: #identifier put: self bookingIdentifier . ].
+	bookingId ifNotNil: [ :x | dict at: #identifier put: self bookingIdentifier ].
 	^ dict
 ]
 
@@ -99,7 +99,7 @@ FhirAppointment >> bookingId: anId [
 	
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
 FhirAppointment >> bookingIdentifier [
 
 	| dict |
@@ -117,8 +117,8 @@ endTime:=startTime + aDuration asInteger minutes
 
 { #category : 'accessing' }
 FhirAppointment >> endTime: aDateAndTime [
-
-	endTime :=DateAndTime readYMDHMSfromDigits: aDateAndTime txt readStream.
+"DateAndTime readYMDHMSfromDigits: aDateAndTime txt readStream"
+	endTime := aDateAndTime
 ]
 
 { #category : 'initialization' }
@@ -131,8 +131,8 @@ FhirAppointment >> initialize [
 
 { #category : 'accessing' }
 FhirAppointment >> startTime: aDateAndTime [
-
-	startTime := DateAndTime readYMDHMSfromDigits: aDateAndTime txt readStream.
+"DateAndTime readYMDHMSfromDigits: aDateAndTime txt readStream"
+	startTime := aDateAndTime
 ]
 
 { #category : 'accessing' }

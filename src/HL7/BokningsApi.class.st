@@ -92,6 +92,12 @@ BokningsApi >> cors: req [
 ]
 
 { #category : 'server' }
+BokningsApi >> fhirHook: req [
+
+	self halt.
+]
+
+{ #category : 'server' }
 BokningsApi >> old_routes [
 "GET: '/seasons' -> [ :req | self seasons: (req at: #id) ];
 		GET: '/status' -> [ :req | self status ];
@@ -180,6 +186,8 @@ BokningsApi >> start [
 		OPTIONS: '*' -> [ :req | self cors: req ];
 		GET: '/' -> 'Boknings-API';
 		GET: '/bokningar/<pnr>' -> [ :req | self bokningar: #pnr ];
+		POST: '/fhir-hook/*' -> [ :req | self fhirHook: req ];
+		PUT: '/fhir-hook/*' -> [ :req | self fhirHook: req ];
 		POST: '/qbp' -> [ :req | self qbp: req ];
 		GET: '/status' -> [ :req | self status ].
 	teapot start

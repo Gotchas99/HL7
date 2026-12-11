@@ -31,6 +31,12 @@ H7Field >> at: anIndex  ifAbsent: aBlock [
 ]
 
 { #category : 'accessing' }
+H7Field >> dateValue [
+
+	^ DateAndTime readYMDHMSfromDigits: self value  readStream
+]
+
+{ #category : 'accessing' }
 H7Field >> first [
 ^self at:1
 ]
