@@ -15,17 +15,24 @@ BaselineOfHL7 >> baseline: spec [
 				baseline: 'NeoCSV' with: [ spec repository: 'github://svenvc/NeoCSV/repository' ];
 				baseline: 'NeoConsole' with: [ spec repository: 'github://svenvc/NeoConsole/src' ];
 				baseline: 'Bootstrap5' with: [ spec repository: 'github://astares/Seaside-Bootstrap5:master/src' ];
-				baseline: 'XMLParser' with: [ spec repository: 'github://pharo-contributions/XML-XMLParser/src' ];
+				baseline: 'XMLParser' with: [ spec repository: 'github://pharo-contributions/XML-XMLParser/src'; loads: #( 'Core' ) ];
 				baseline: 'Teapot' with: [
 						spec
 							repository: 'github://zeroflag/Teapot:master/source';
-							loads: #( 'Deployment' ) ];
-				baseline: 'Tealight' with: [ spec repository: 'github://astares/Tealight:main/src' ].
-			spec package: #HL7 with: [ spec requires: #( 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole' 'Bootstrap5' ) ].
+							loads: #( 'Deployment' 'Tools' ) ].
+				" spec baseline: 'Tealight' with: [ spec repository: 'github://astares/Tealight:main/src' ]."
+				
+			spec
+			package: 'Tealight' with: [
+				spec
+					repository: 'github://astares/Tealight:main/src';
+					requires: #( 'Teapot' ) ].	
+			spec package: #HL7 with: [ spec requires: #( 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole'  'Tealight' 'Bootstrap5' ) ].
+			
 			spec
 				group: 'default' with: #( 'HL7' );
-				group: 'interactive' with: #( 'default' 'TeaLight' );
-				group: 'deps' with: #( 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole' 'Teapot' 'Bootstrap5' ) ]
+				group: 'interactive' with: #( 'default' 'Tealight' );
+				group: 'deps' with: #( 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole'  'Tealight' 'Bootstrap5' ) ]
 ]
 
 { #category : 'as yet unclassified' }
