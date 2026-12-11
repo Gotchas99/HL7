@@ -93,8 +93,9 @@ BokningsApi >> cors: req [
 
 { #category : 'server' }
 BokningsApi >> fhirHook: req [
-
-	self halt.
+ 
+	req inspect.
+	^ 'ok'
 ]
 
 { #category : 'server' }
