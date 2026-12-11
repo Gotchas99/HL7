@@ -14,7 +14,14 @@ BaselineOfHL7 >> baseline: spec [
 				baseline: 'NeoJSON' with: [ spec repository: 'github://svenvc/NeoJSON/repository' ];
 				baseline: 'NeoCSV' with: [ spec repository: 'github://svenvc/NeoCSV/repository' ];
 				baseline: 'NeoConsole' with: [ spec repository: 'github://svenvc/NeoConsole/src' ];
-				baseline: 'Bootstrap5' with: [ spec repository: 'github://astares/Seaside-Bootstrap5:master/src' ];
+				baseline: 'Seaside3' with: [
+					spec
+						repository: 'github://SeasideSt/Seaside:master/repository';
+						loads: #( 'default' ) ];
+				baseline: 'Bootstrap5' with: [
+					spec
+						repository: 'github://astares/Seaside-Bootstrap5:master/src';
+						loads: #( 'Core' 'Libraries' 'Examples' ) ];
 				baseline: 'XMLParser' with: [ spec repository: 'github://pharo-contributions/XML-XMLParser/src'; loads: #( 'Core' ) ];
 				baseline: 'Teapot' with: [
 						spec
