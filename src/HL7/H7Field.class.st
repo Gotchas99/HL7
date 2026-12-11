@@ -59,7 +59,7 @@ H7Field >> last [
 H7Field >> on: aString [
 
 	txt := aString trimBoth.
-	comps := txt trimBoth splitOn: $^
+	comps := txt splitOn: $^
 ]
 
 { #category : 'printing' }

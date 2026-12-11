@@ -30,6 +30,13 @@ ManifestHL7 class >> ruleReCollectionAtCollectionSizeRuleV1FalsePositive [
 ]
 
 { #category : 'code-critics' }
+ManifestHL7 class >> ruleStringConcatenationRuleV1FalsePositive [
+
+	<ignoreForCoverage>
+	^ #(#(#(#RGMethodDefinition #(#'H7Segment class' #segmentFromLine: #true)) #'2026-12-11T15:05:10.183+01:00') )
+]
+
+{ #category : 'code-critics' }
 ManifestHL7 class >> ruleUncommonMessageSendRuleV1FalsePositive [
 
 	<ignoreForCoverage>

@@ -62,7 +62,7 @@ Elvis >> readFileHL7 [
 	| fld file tmp |
 	fld := 'C:\Users\chras8\OneDrive - Västra Götalandsregionen\VGR DataHub - Dokument\General\02 PoC\Aktiva\Bokning\Arbetsmaterial\Testdata'
 		       asFileReference.
-	file := fld / 'axel hl7.txt'.
+	file := fld / 'HL7_SIU_Demo.txt'.
 	tmp := '----------' split: file contents.
 	tmp := tmp collect: [ :msg | (H7Parser on: msg) parse ].
 	^ tmp

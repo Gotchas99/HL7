@@ -44,12 +44,13 @@ MSH >> msgType [
 MSH >> parseFields: pieces [
 
 	| tmp fsep fld |
+	pieces add: '|' beforeIndex:2.
 	tmp := super parseFields: pieces.
-	fsep := { 
+	"fsep := { 
 		        1.
 		        'Field separator'.
 		        (txt at: 4) asString }.
-	tmp addFirst: fsep.
+	tmp addFirst: fsep."
 	tmp := tmp withIndexCollect: [ :each :index | 
 		fld := self class fieldCat at: index ifAbsent: [ '***' ].
 		       Array with: index with: fld with: each third ].

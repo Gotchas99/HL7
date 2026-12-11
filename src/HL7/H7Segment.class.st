@@ -43,7 +43,7 @@ H7Segment class >> on: aString config: aConf [
 H7Segment class >> segmentFromLine: aSegLine [
 
 	| code |
-	code := ($| split: aSegLine) first trimBoth.
+	code := ($| split: aSegLine) first trimBoth. 
 	^ self allSubclasses detect: [ :c | c name = code asSymbol ] ifNone: [ Error signal: 'Not found segment:' , code ]
 ]
 
@@ -65,12 +65,23 @@ H7Segment >> fields [
 ]
 
 { #category : 'inspecting' }
-H7Segment >> inspectionString [
+H7Segment >> inspectionSegment: aBuilder [
 
 	<inspectorPresentationOrder: -10 title: 'HL7 Segment'>
+	^ aBuilder newTable
+		  addColumn: ((SpIndexTableColumn title: 'Index' evaluated: #first) width: 15);
+		  addColumn: (SpStringTableColumn title: 'Field' evaluated: #second);
+		  addColumn: (SpStringTableColumn title: 'Value' evaluated: #last);
+		  items: self parse;
+		  yourself
+]
+
+{ #category : 'inspecting' }
+H7Segment >> inspectionString [
+
+	<XinspectorPresentationOrder: -10 title: 'HL7 Segment'>
 	^ SpTablePresenter new
-		  addColumn:
-			  ((SpStringTableColumn title: 'Index' evaluated: #first) width: 15);
+		  addColumn: ((SpStringTableColumn title: 'Index' evaluated: #first) width: 15);
 		  addColumn: (SpStringTableColumn title: 'Field' evaluated: #second);
 		  addColumn: (SpStringTableColumn title: 'Value' evaluated: #last);
 		  items: self parse;
@@ -81,7 +92,8 @@ H7Segment >> inspectionString [
 H7Segment >> on: aString config: aConf [
 
 	txt := aString.
-	config := aConf .self parse
+	config := aConf.
+	self parse 
 ]
 
 { #category : 'instance creation' }
@@ -97,17 +109,18 @@ H7Segment >> parse [
 H7Segment >> parseField: piece [
 
 	| tmp |
-	tmp := H7Field on: piece.
+	tmp := H7Field on: piece. 
 	^ tmp
 ]
 
 { #category : 'instance creation' }
 H7Segment >> parseFields: pieces [
-
-	|  fld |
-	fields := pieces allButFirst withIndexCollect: [ :each :index | 
-		          fld := self class fieldCat at: index ifAbsent: [ '***' ].
-		          Array with: index with: fld with: (self parseField: each) ].
+"returns a list of fields, with an array for each field:
+index, fieldname, H7Field with the value"
+	| fldName |
+	fields := pieces allButFirst withIndexCollect: [ :each :index |
+			          fldName := self class fieldCat at: index ifAbsent: [ '***' ].
+			          Array with: index with: fldName with: (self parseField: each) ].
 	^ fields
 ]
 
