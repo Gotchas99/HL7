@@ -29,7 +29,18 @@ FhirServer >> base: aBaseUrl [
 baseUrl:=aBaseUrl 
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'action' }
+FhirServer >> createResource: aRes [
+
+	| cl |
+	cl := self fhirClient.
+	cl addPath: { aRes resourceType }.
+	aRes ifNoneExist ifNotNil: [ :id | cl headerAt: 'If-None-Exist' put: id ]. 
+	cl contents: aRes asDictionary.
+	cl post
+]
+
+{ #category : 'action' }
 FhirServer >> deleteAppointments [
 
 	| cl |
@@ -39,7 +50,7 @@ FhirServer >> deleteAppointments [
 	cl delete.
 ]
 
-{ #category : 'private' }
+{ #category : 'accessing' }
 FhirServer >> fhirClient [
 
 	|  cl |

@@ -18,7 +18,7 @@ BokningsApi class >> default [
 	^ Default ifNil: [ Default := self new ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'class initialization' }
 BokningsApi class >> initialize [ 
 
 	

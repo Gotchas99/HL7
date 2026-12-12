@@ -27,6 +27,23 @@ FhirResource >> asJson [
 	^ NeoJSONWriter toStringPretty: dict
 ]
 
+{ #category : 'accessing' }
+FhirResource >> identifier: aCode system: aSystem [
+
+	| dict  |
+	dict := Dictionary new.
+	dict
+		at: #system put:aSystem;
+		at: #value put: aCode.
+	^ dict
+]
+
+{ #category : 'accessing' }
+FhirResource >> ifNoneExist [
+
+	^ nil
+]
+
 { #category : 'initialization' }
 FhirResource >> initialize [
 
