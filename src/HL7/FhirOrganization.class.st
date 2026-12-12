@@ -59,6 +59,12 @@ FhirOrganization >> hsaid: anObject [
 ]
 
 { #category : 'accessing' }
+FhirOrganization >> ifNoneExist [
+
+	^ 'urn:oid:1.2.752.29.4.19' , '|' , hsaid
+]
+
+{ #category : 'accessing' }
 FhirOrganization >> name [
 
 	^ name

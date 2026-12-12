@@ -26,6 +26,14 @@ MSH >> isPCD [
 	^fld isPCD
 ]
 
+{ #category : 'as yet unclassified' }
+MSH >> msgId [
+
+	| fld |
+	fld := (self at: 10) third.
+	^ fld
+]
+
 { #category : 'accessing' }
 MSH >> msgTimestamp [
 

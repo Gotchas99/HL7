@@ -15,13 +15,31 @@ PID class >> fields [
 	     16 'Marital Status' 23 'Birth Place' 29 'Patient Death Date and Time' 31 'Identity Unknown Indicator')
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'accessing' }
+PID >> family [
+
+	| fld |
+	fld := (self at: 5) last.
+	^ fld first
+]
+
+{ #category : 'accessing' }
+PID >> given [
+
+	| fld given |
+	fld := (self at: 5) last.
+	given := fld at:2.
+	self assert: given isNotEmpty.
+	^ given
+]
+
+{ #category : 'accessing' }
 PID >> patientId [
 
 	| fld |
-	fld := (self at: 3) last.
-	fld:= fld first select: [ :each | each isDigit ].
-	^ fld 
+	fld := (self at: 3) last. 
+	fld := fld first "select: [ :each | each isDigit ]".
+	^ fld
 ]
 
 { #category : 'printing' }

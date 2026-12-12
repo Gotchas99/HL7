@@ -26,6 +26,17 @@ BokningHl7 >> createAppt: h7 [
 ]
 
 { #category : 'content' }
+BokningHl7 >> createPatient: h7 [
+
+	| pat  |
+	pat := FhirPatient new.
+	pat patid: h7 patientId .
+	pat given: h7 pid given.
+	pat family: h7 pid family.
+	^ pat
+]
+
+{ #category : 'content' }
 BokningHl7 >> enterAppointmentWorker [
 
 	| siu apps |
@@ -80,4 +91,11 @@ BokningHl7 >> storeApp: appt [
 	cl contents: appt asDictionary.
 	cl post.
 	self assert: cl isSuccess
+]
+
+{ #category : 'content' }
+BokningHl7 >> storePatient: aPatient [
+
+	FhirServer poc createResource: aPatient.
+
 ]

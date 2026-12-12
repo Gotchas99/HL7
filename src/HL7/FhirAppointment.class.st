@@ -121,6 +121,12 @@ FhirAppointment >> endTime: aDateAndTime [
 	endTime := aDateAndTime
 ]
 
+{ #category : 'accessing' }
+FhirAppointment >> ifNoneExist [
+
+	^ bookingId ifNotNil:[ bookingApp , '|' , bookingId] ifNil: [ nil ]
+]
+
 { #category : 'initialization' }
 FhirAppointment >> initialize [
 

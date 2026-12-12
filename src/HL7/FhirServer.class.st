@@ -34,8 +34,8 @@ FhirServer >> createResource: aRes [
 
 	| cl |
 	cl := self fhirClient.
-	cl addPath: { aRes resourceType }.
-	aRes ifNoneExist ifNotNil: [ :id | cl headerAt: 'If-None-Exist' put: id ]. 
+	cl addPath:  aRes resourceType .
+	aRes ifNoneExist ifNotNil: [ :id | cl headerAt: 'If-None-Exist' put: ('identifier=',id) ].
 	cl contents: aRes asDictionary.
 	cl post
 ]

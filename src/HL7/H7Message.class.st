@@ -565,9 +565,20 @@ H7Message >> at: anIndex ifAbsent: aBlock [
 H7Message >> isPCD [ ^self msh isPCD
 ]
 
+{ #category : 'as yet unclassified' }
+H7Message >> msgId [
+
+	^self msh msgId 
+]
+
 { #category : 'accessing' }
 H7Message >> msh [
 ^segments at: 1
+]
+
+{ #category : 'as yet unclassified' }
+H7Message >> patientId [ 
+^self pid patientId 
 ]
 
 { #category : 'accessing' }
