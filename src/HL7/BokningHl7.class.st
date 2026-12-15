@@ -39,12 +39,14 @@ BokningHl7 >> createPatient: h7 [
 { #category : 'content' }
 BokningHl7 >> enterAppointmentWorker [
 
-	| siu apps |
+	| siu apps pats |
 	client := self fhirClient.
 	client addPath: { 'Appointment' }.
 	siu := self readFile.
+	pats := siu collect: [ :e | self createPatient: e ].
+	pats do: [ :res | FhirServer poc createResource: res ].
 	apps := siu collect: [ :e | self createAppt: e ].
-	apps do: [ :a | self storeApp: a ].
+	apps do: [ :res | FhirServer poc createResource: res ].
 	client := nil
 ]
 
@@ -70,6 +72,16 @@ BokningHl7 >> fhirClient [
 ]
 
 { #category : 'content' }
+BokningHl7 >> processMsg: aHl7Msg [
+
+	| res |
+	res := self createPatient: aHl7Msg.
+	FhirServer poc createResource: res.
+	res := self createAppt: aHl7Msg.
+	FhirServer poc createResource: res 
+]
+
+{ #category : 'content' }
 BokningHl7 >> readFile [
 
 	| fld file tmp |
@@ -84,13 +96,7 @@ BokningHl7 >> readFile [
 { #category : 'content' }
 BokningHl7 >> storeApp: appt [
 
-	| cl |
-	cl := self fhirClient.
-	cl addPath: { 'Appointment' }.
-	"cl headerAt: 'If-None-Exist' put: <externt_bokningsID>."
-	cl contents: appt asDictionary.
-	cl post.
-	self assert: cl isSuccess
+	FhirServer poc createResource: appt.
 ]
 
 { #category : 'content' }

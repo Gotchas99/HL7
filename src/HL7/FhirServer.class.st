@@ -34,9 +34,10 @@ FhirServer >> createResource: aRes [
 
 	| cl |
 	cl := self fhirClient.
-	cl addPath:  aRes resourceType .
-	aRes ifNoneExist ifNotNil: [ :id | cl headerAt: 'If-None-Exist' put: ('identifier=',id) ].
-	cl contents: aRes asDictionary.
+	cl addPath: aRes resourceType.
+	aRes ifNoneExist ifNotNil: [ :id | cl headerAt: 'If-None-Exist' put: 'identifier=' , id ].
+	cl contents: aRes asDictionary;
+		contentType: 'application/fhir+json'.
 	cl post
 ]
 
@@ -53,7 +54,7 @@ FhirServer >> deleteAppointments [
 { #category : 'accessing' }
 FhirServer >> fhirClient [
 
-	|  cl |
+	| cl |
 	cl := ZnClient new url: self base.
 	cl
 		forJsonREST;

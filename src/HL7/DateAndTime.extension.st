@@ -1,6 +1,51 @@
 Extension { #name : 'DateAndTime' }
 
 { #category : '*HL7' }
+DateAndTime >> asHl7 [
+	"Answer the DateAndTime in HL7-format"
+
+	^ String streamContents: [ :aStream | "Date"
+			  self year
+				  printOn: aStream
+				  base: 10
+				  length: 2
+				  padded: true.
+			  self month
+				  printOn: aStream
+				  base: 10
+				  length: 2
+				  padded: true.
+			  self dayOfMonth
+				  printOn: aStream
+				  base: 10
+				  length: 2
+				  padded: true.
+			  "Time"
+			  self hour
+				  printOn: aStream
+				  base: 10
+				  length: 2
+				  padded: true.
+			  self minute
+				  printOn: aStream
+				  base: 10
+				  length: 2
+				  padded: true.
+			  self second
+				  printOn: aStream
+				  base: 10
+				  length: 2
+				  padded: true ]
+]
+
+{ #category : '*HL7' }
+DateAndTime class >> fromHl7:aString [
+
+^self readYMDHMSfromDigits: aString readStream .
+
+]
+
+{ #category : '*HL7' }
 DateAndTime class >> neoJsonMapping: mapper [
 
 	mapper for: self customDo: [ :mapping |

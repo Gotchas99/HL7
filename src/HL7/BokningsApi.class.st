@@ -72,6 +72,21 @@ BokningsApi class >> stopDefault [
 ]
 
 { #category : 'routes' }
+BokningsApi >> bokning: req [
+	
+
+	| txt b7 res msg |
+	txt := req contents.
+	msg := (H7Parser on: txt) parse.
+	b7 := BokningHl7 new.
+	res := b7 createPatient: msg.
+	FhirServer poc createResource: res.
+	res := b7 createAppt: msg.
+	FhirServer poc createResource: res.
+	^ 'boknings-api'
+]
+
+{ #category : 'routes' }
 BokningsApi >> bokningar: pnr [
 
 	^'inget'
@@ -91,7 +106,7 @@ BokningsApi >> cors: req [
 	^ resp
 ]
 
-{ #category : 'server' }
+{ #category : 'routes' }
 BokningsApi >> fhirHook: req [
  
 	req inspect.
@@ -126,46 +141,12 @@ BokningsApi >> old_routes [
 ]
 
 { #category : 'routes' }
-BokningsApi >> packageProgram: aProgram [ 
-	"ideas for more fields: genres (list),seasons (with episode count)) "
-
-	| dict |
-	dict := aProgram asDict. 
-	dict
-		at: #poster_thumbnail
-		put: 'https://image.tmdb.org/t/p/w92' , (aProgram at: #poster_path).
-	^ dict
-]
-
-{ #category : 'routes' }
-BokningsApi >> patchSeason: req [ 
-
-	| fields doc id season newSeen |
-	fields := req mergedFields.
-	doc := NeoJSONReader fromString: req contents.
-	id := fields at: #id.
-	"season := TvLibrary default seasonAt: id."
-	newSeen := (doc at: #newStatus) = true
-		           ifTrue: [ 'seen' ]
-		           ifFalse: [
-				           (doc at: #newStatus) = false
-					           ifTrue: [ 'new' ]
-					           ifFalse: [ doc at: #newStatus ] ].
-	season viewStatus: newSeen.
-	season saveToDb .
-	^ 'ok'
-]
-
-{ #category : 'routes' }
 BokningsApi >> qbp: req [
 
 	| txt h7 |
-	
 	txt := req contents.
-	h7 := (H7Parser
-		      on: txt)
-		      parse.
-		self halt.
+	h7 := (H7Parser on: txt) parse.
+	"self halt."
 	^ 'QBP responder'
 ]
 
@@ -187,6 +168,7 @@ BokningsApi >> start [
 		OPTIONS: '*' -> [ :req | self cors: req ];
 		GET: '/' -> 'Boknings-API';
 		GET: '/bokningar/<pnr>' -> [ :req | self bokningar: #pnr ];
+		POST: '/bokning' -> [ :req | self bokning: req ];
 		POST: '/fhir-hook/*' -> [ :req | self fhirHook: req ];
 		PUT: '/fhir-hook/*' -> [ :req | self fhirHook: req ];
 		POST: '/qbp' -> [ :req | self qbp: req ];
