@@ -112,7 +112,7 @@ BokningsApi >> createAck: h7 outcome: anOutcome [
 
 	| res dict |
 	dict := Dictionary new.
-	dict at: #msh3 put: (h7 msh at: 5) last txt.
+	dict at: #msh3 put: (h7 msh at: 5) last txt. 
 	dict at: #msh4 put: (h7 msh at: 6) last txt.
 	dict at: #msh5 put: (h7 msh at: 3) last txt.
 	dict at: #msh6 put: (h7 msh at: 4) last txt.

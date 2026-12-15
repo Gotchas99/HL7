@@ -1,6 +1,6 @@
 Extension { #name : 'DateAndTimeTest' }
 
-{ #category : '*BaselineOfHL7' }
+{ #category : '*HL7-Tests' }
 DateAndTimeTest >> testAsHl7 [
 
 	| dt h7 |
