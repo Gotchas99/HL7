@@ -15,7 +15,7 @@ FhirResource >> asDictionary [
 	| dict |
 	dict := Dictionary new. 
 	dict at: #resourceType put: self resourceType.
-	dict at: #meta put: {(#profile -> { self profile })} asDictionary.
+	self profile ifNotNil: [ :prf | dict at: #meta put: { (#profile -> { prf }) } asDictionary ].
 	^ dict
 ]
 
@@ -53,7 +53,7 @@ FhirResource >> initialize [
 { #category : 'accessing' }
 FhirResource >> profile [
 
-	^profile ifNil:[ 'https://fhir.vgregion.se/ig/scheduling/StructureDefinition/VGRSchedulingAppointment']
+	^ nil
 ]
 
 { #category : 'accessing' }

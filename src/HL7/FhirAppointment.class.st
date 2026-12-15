@@ -136,6 +136,12 @@ FhirAppointment >> initialize [
 ]
 
 { #category : 'accessing' }
+FhirAppointment >> profile [
+
+	^ profile ifNil: [ 'https://fhir.vgregion.se/ig/scheduling/StructureDefinition/VGRSchedulingAppointment' ]
+]
+
+{ #category : 'accessing' }
 FhirAppointment >> startTime: aDateAndTime [
 "DateAndTime readYMDHMSfromDigits: aDateAndTime txt readStream"
 	startTime := aDateAndTime

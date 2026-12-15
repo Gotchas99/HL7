@@ -62,3 +62,105 @@ FhirServer >> fhirClient [
 		logToTranscript.
 	^ cl
 ]
+
+{ #category : 'data' }
+FhirServer >> getBookingsForPatient: aPatientID [
+	"/Appointment?patient.identifier=191212121212&_include=Appointment:patient&_include=Appointment:location"
+
+	| cl bokningar |
+	cl := self fhirClient.
+	cl addPath: { 'Appointment' }.
+	cl
+		queryAt: 'patient.identifier' put: aPatientID;
+		queryAt: 'status' put: 'booked'.
+	cl queryAt: '_include' add: 'Appointment:patient'.
+	cl get.
+	bokningar := self parseBookingsPatient: cl contents.
+	^ bokningar
+]
+
+{ #category : 'data' }
+FhirServer >> parseBookingsPatient: aResultSet [
+
+	| dict entry   rawPat patients rawAppt appts rawLoc locations res participant refId   |
+	aResultSet total = 0 ifTrue: [ ^ #(  ) ].
+	entry := aResultSet at: #entry.
+
+	rawPat := entry select: [ :e | (e at: #resource at: #resourceType) = 'Patient' ].
+	patients := Dictionary new.
+	rawPat do: [ :p |
+			res := p at: #resource.
+			dict := Dictionary new.
+			dict at: #id put: (res at: #id).
+			dict at: #patNr put: ((res at: #identifier) first at: #value).
+			dict at: #name put: ((res at: #name) first at: #given) first asString , ' ' , ((res at: #name) first at: #family).
+			patients at: (dict at: #id) put: dict ].
+	"-------------------------------"
+	rawLoc := entry select: [ :e | (e at: #resource at: #resourceType) = 'Location' ].
+	locations := Dictionary new.
+	rawLoc do: [ :l |
+			res := l at: #resource.
+			dict := Dictionary new.
+			dict at: #id put: (res at: #id).
+			dict at: #name put: (res at: #name).
+			locations at: (dict at: #id) put: dict ].
+	"--------------------------------"
+	rawAppt := entry select: [ :e | (e at: #resource at: #resourceType) = 'Appointment' ].
+	appts := rawAppt collect: [ :a |
+			         res := a at: #resource.
+			         dict := Dictionary new.
+			         dict at: #start put: (res at: #start).
+			         dict at: #end put: (res at: #end).
+			         participant := (res at: #participant) detect: [ :p | (p at: #actor at: #reference) beginsWith: 'Patient' ].
+			         refId := ('/' split: (participant at: #actor at: #reference)) second.
+			         dict at: #pat put: (patients at: refId).
+			         "participant := (res at: #participant) detect: [ :p | (p at: #actor at: #reference) beginsWith: 'Location' ].
+			         refId := ('/' split: (participant at: #actor at: #reference)) second.
+			         dict at: #loc put: (locations at: refId)."
+			         dict ].
+	appts := appts asSortedCollection: [ :a :b | (a at: #start) <= (b at: #start) ].
+	^ appts
+]
+
+{ #category : 'data' }
+FhirServer >> parseBookingsPatient_orig: aResultSet [
+
+	| dict entry locations appts rawAppt rawLoc res participant refId patients rawPat |
+	aResultSet total = 0 ifTrue: [ ^ #(  ) ].
+	entry := aResultSet at: #entry.
+
+	rawPat := entry select: [ :e | (e at: #resource at: #resourceType) = 'Patient' ].
+	patients := Dictionary new.
+	rawPat do: [ :p |
+			res := p at: #resource.
+			dict := Dictionary new.
+			dict at: #id put: (res at: #id).
+			dict at: #patNr put: ((res at: #identifier) first at: #value).
+			dict at: #name put: ((res at: #name) first at: #given) first asString , ' ' , ((res at: #name) first at: #family).
+			patients at: (dict at: #id) put: dict ].
+	"-------------------------------"
+	rawLoc := entry select: [ :e | (e at: #resource at: #resourceType) = 'Location' ].
+	locations := Dictionary new.
+	rawLoc do: [ :l |
+			res := l at: #resource.
+			dict := Dictionary new.
+			dict at: #id put: (res at: #id).
+			dict at: #name put: (res at: #name).
+			locations at: (dict at: #id) put: dict ].
+	"--------------------------------"
+	rawAppt := entry select: [ :e | (e at: #search at: #mode) = 'match' ].
+	appts := rawAppt collect: [ :a |
+			         res := a at: #resource.
+			         dict := Dictionary new.
+			         dict at: #start put: (res at: #start).
+			         dict at: #end put: (res at: #end).
+			         participant := (res at: #participant) detect: [ :p | (p at: #actor at: #reference) beginsWith: 'Patient' ].
+			         refId := ('/' split: (participant at: #actor at: #reference)) second.
+			         dict at: #pat put: (patients at: refId).
+			         participant := (res at: #participant) detect: [ :p | (p at: #actor at: #reference) beginsWith: 'Location' ].
+			         refId := ('/' split: (participant at: #actor at: #reference)) second.
+			         dict at: #loc put: (locations at: refId).
+			         dict ].
+	appts := appts asSortedCollection: [ :a :b | (a at: #start) <= (b at: #start) ].
+	^ appts
+]

@@ -71,17 +71,6 @@ BokningsApi class >> stopDefault [
 		Default := nil ]
 ]
 
-{ #category : 'as yet unclassified' }
-BokningsApi >> ackTemplate [
-
-	^ '
-MSH|^~\&|{msh5}|{msh6}|{msh3}|{msh4}|{msgtime}||RSP^Z01^RSP_K11|{new_msgid}|P|2.6
-MSA|AA|{old_msgid}
-QAK|Q001|{outcome}
-{qpd}
-'
-]
-
 { #category : 'routes' }
 BokningsApi >> bokning: req [
 	
@@ -135,7 +124,7 @@ BokningsApi >> createAck: h7 outcome: anOutcome [
 			 ifFalse: [ 'NF' ]).
 	dict at: #qpd put: (h7 segment: #QPD) txt.
 	self halt.
-	res := self ackTemplate format: dict.
+	res := self templateAck format: dict.
 	^ res
 ]
 
@@ -225,4 +214,29 @@ BokningsApi >> stop [
 	teapot ifNotNil: [
 		teapot stop.
 		teapot := nil ]
+]
+
+{ #category : 'template' }
+BokningsApi >> templateAck [
+
+	^ '
+MSH|^~\&|{msh5}|{msh6}|{msh3}|{msh4}|{msgtime}||RSP^Z01^RSP_K11|{new_msgid}|P|2.6
+MSA|AA|{old_msgid}
+QAK|Q001|{outcome}
+{qpd}
+'
+]
+
+{ #category : 'template' }
+BokningsApi >> templateSiu [
+
+	^ '
+MSH|^~\&|Elvis^SE2321000131-S000000013459|VGR^SE2321000131-E000000000001|Axel Encounter^SE2321000131-STST000016801|Axel Encounter^SE2321000131-STST000016801|{msgtime}||SIU^S12^SIU_S12|{msgid}||2.6||||||UNICODE UTF-8
+SCH||{booking_id}||||U|AXEL|E^Efterföljande besök||||||||^^^^^^^^^U||||^^^^^annol167^^^^N
+TQ1|||||||{starting_time}|{end_time}
+PID|001|{pnr}|{pnr}^^^Skatteverket&1.2.752.59^NNSWE~QA6726934^^^^HC^^20260511^20270510||{family}^{given}^^^^^N|||M|||XXXX|||||OG
+PV1|0001|N|SE2321000131-F000000002328^^^&90||||PAWILLIS^Willis Davis^Pam^^^^^^^^^^^^^^^^^^SSK||||||||||||||||||||||||||||||||||||||||0
+ZPV||0||
+RGS|001|X
+'
 ]
