@@ -71,6 +71,17 @@ BokningsApi class >> stopDefault [
 		Default := nil ]
 ]
 
+{ #category : 'as yet unclassified' }
+BokningsApi >> ackTemplate [
+
+	^ '
+MSH|^~\&|{msh5}|{msh6}|{msh3}|{msh4}|{msgtime}||RSP^Z01^RSP_K11|{new_msgid}|P|2.6
+MSA|AA|{old_msgid}
+QAK|Q001|{outcome}
+{qpd}
+'
+]
+
 { #category : 'routes' }
 BokningsApi >> bokning: req [
 	
@@ -104,6 +115,28 @@ BokningsApi >> cors: req [
 	resp headerName: 'Access-Control-Allow-Headers' value: 'content-type'.
 	"self traceCr: 'CORS options'."
 	^ resp
+]
+
+{ #category : 'routes' }
+BokningsApi >> createAck: h7 outcome: anOutcome [
+	"outcome: true or false whether anything was found"
+
+	| res dict |
+	dict := Dictionary new.
+	dict at: #msh3 put: (h7 msh at: 5) last txt.
+	dict at: #msh4 put: (h7 msh at: 6) last txt.
+	dict at: #msh5 put: (h7 msh at: 3) last txt.
+	dict at: #msh6 put: (h7 msh at: 4) last txt.
+	dict at: #msgtime put: DateAndTime now asHl7.
+	dict at: #new_msgid put: UUID new.
+	dict at: #old_msgid put: (h7 msh at: 10) last value.
+	dict at: #outcome put: (anOutcome
+			 ifTrue: [ 'AA' ]
+			 ifFalse: [ 'NF' ]).
+	dict at: #qpd put: (h7 segment: #QPD) txt.
+	self halt.
+	res := self ackTemplate format: dict.
+	^ res
 ]
 
 { #category : 'routes' }
@@ -143,11 +176,13 @@ BokningsApi >> old_routes [
 { #category : 'routes' }
 BokningsApi >> qbp: req [
 
-	| txt h7 |
+	| txt h7 ack |
 	txt := req contents.
 	h7 := (H7Parser on: txt) parse.
+	ack := self createAck: h7 outcome:true.
 	"self halt."
-	^ 'QBP responder'
+	^ ack
+	"^ 'QBP responder'"
 ]
 
 { #category : 'server' }
