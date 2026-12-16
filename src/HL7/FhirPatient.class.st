@@ -39,8 +39,8 @@ FhirPatient >> fromDictionary: aDict [
 
 	self id: (aDict at: #id).
 	self patId: ((aDict at: #identifier) first at: #value).
-	self given:(aDict at: #name) .
-	self family: (aDict at: #family)
+	self given:(aDict name first given first) .
+	self family: (aDict name first family)
 ]
 
 { #category : 'accessing' }

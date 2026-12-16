@@ -106,7 +106,7 @@ BokningsApi >> cors: req [
 	^ resp
 ]
 
-{ #category : 'routes' }
+{ #category : 'private' }
 BokningsApi >> createAck: h7 outcome: anOutcome [
 	"outcome: true or false whether anything was found"
 
@@ -125,6 +125,31 @@ BokningsApi >> createAck: h7 outcome: anOutcome [
 	dict at: #qpd put: (h7 segment: #QPD) txt.
 	res := self templateAck format: dict.
 	^ res
+]
+
+{ #category : 'private' }
+BokningsApi >> createSiuFromBooking: aBooking org: anOrg [
+
+	| dict siu |
+	dict := Dictionary new.
+	dict at: #msgtime put: DateAndTime now asHl7.
+	dict at: #msgid put: UUID new.
+	dict at:#booking_id put: aBooking bookingId.
+	dict at:#starting_time put: aBooking startTime.
+	dict at:#end_time put: aBooking endTime.
+	dict at:#pnr put: aBooking patient patId.
+	dict at:#family put: aBooking patient family.
+	dict at:#given put: aBooking patient given.
+	siu := self templateSiu format: dict.
+	^ siu
+]
+
+{ #category : 'private' }
+BokningsApi >> createSiuFromBookings: bookings orgs: orgs [
+
+	| msgs |
+	msgs := bookings with: orgs collect: [ :b :o | self createSiuFromBooking: b org: o ]. 
+	^ msgs
 ]
 
 { #category : 'routes' }
@@ -164,13 +189,17 @@ BokningsApi >> old_routes [
 { #category : 'routes' }
 BokningsApi >> qbp: req [
 
-	| txt h7 ack bookings pid siu_msgs resp |
-	txt := req contents.
+	| txt h7 ack bookings orgs pid siu_msgs resp |
+	txt := req contents. 
 	h7 := (H7Parser on: txt) parse.
 	pid := (h7 segment: #QPD) patientId.
 	bookings := FhirServer poc getBookingsForPatient: pid.
+	orgs := bookings collect: [ :booking |
+			        | orgID |
+			        orgID := booking healthService providedById.
+			        FhirResource new: (FhirServer poc getResource: orgID) ].
 	ack := self createAck: h7 outcome: bookings isNotEmpty.
-	siu_msgs := 0.
+	siu_msgs := self createSiuFromBookings: bookings orgs: orgs.
 	resp := String streamContents: [ :s |
 			        s << ack.
 			        siu_msgs do: [ :msg | s << msg ] ].
@@ -235,10 +264,10 @@ BokningsApi >> templateSiu [
 
 	^ '
 MSH|^~\&|Elvis^SE2321000131-S000000013459|VGR^SE2321000131-E000000000001|Axel Encounter^SE2321000131-STST000016801|Axel Encounter^SE2321000131-STST000016801|{msgtime}||SIU^S12^SIU_S12|{msgid}||2.6||||||UNICODE UTF-8
-SCH||{booking_id}||||U|AXEL|E^Efterföljande besök||||||||^^^^^^^^^U||||^^^^^annol167^^^^N
+SCH||{booking_id}||||U|AXEL|E^Efterföljande besök||||||||^^^^^^^^^U||||^^^^^^^^^N
 TQ1|||||||{starting_time}|{end_time}
 PID|001|{pnr}|{pnr}^^^Skatteverket&1.2.752.59^NNSWE~QA6726934^^^^HC^^20260511^20270510||{family}^{given}^^^^^N|||M|||XXXX|||||OG
-PV1|0001|N|SE2321000131-F000000002328^^^&90||||PAWILLIS^Willis Davis^Pam^^^^^^^^^^^^^^^^^^SSK||||||||||||||||||||||||||||||||||||||||0
+PV1|0001|N|SE2321000131-F000000002328^^^||||^^^^^^^^^^^^^^^^^^^^||||||||||||||||||||||||||||||||||||||||0
 ZPV||0||
 RGS|001|X
 '

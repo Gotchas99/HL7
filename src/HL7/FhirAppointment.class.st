@@ -157,6 +157,10 @@ FhirAppointment >> fromDictionary: aDict [
 ]
 
 { #category : 'accessing' }
+FhirAppointment >> healthService [ ^healthService
+]
+
+{ #category : 'accessing' }
 FhirAppointment >> ifNoneExist [
 
 	^ bookingId ifNotNil:[ bookingApp , '|' , bookingId] ifNil: [ nil ]
@@ -168,6 +172,12 @@ FhirAppointment >> initialize [
 	super initialize.
 	participants := OrderedCollection new.
 	contained  := OrderedCollection new	
+]
+
+{ #category : 'accessing' }
+FhirAppointment >> patient [
+
+^	patient 
 ]
 
 { #category : 'accessing' }
