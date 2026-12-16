@@ -2,13 +2,15 @@ Class {
 	#name : 'FhirAppointment',
 	#superclass : 'FhirResource',
 	#instVars : [
+		'id',
 		'startTime',
 		'endTime',
 		'status',
 		'participants',
 		'contained',
 		'bookingApp',
-		'bookingId'
+		'bookingId',
+		'healthService'
 	],
 	#category : 'HL7-FHIR',
 	#package : 'HL7',
@@ -86,9 +88,21 @@ FhirAppointment >> asDictionary [
 ]
 
 { #category : 'accessing' }
+FhirAppointment >> bookingApp [
+
+	^ bookingApp
+]
+
+{ #category : 'accessing' }
 FhirAppointment >> bookingApp: aHsaId [
 
 	bookingApp:=aHsaId 
+]
+
+{ #category : 'accessing' }
+FhirAppointment >> bookingId [
+
+	^ bookingId
 ]
 
 { #category : 'accessing' }
@@ -116,9 +130,42 @@ endTime:=startTime + aDuration asInteger minutes
 ]
 
 { #category : 'accessing' }
+FhirAppointment >> endTime [
+
+	^ endTime
+]
+
+{ #category : 'accessing' }
 FhirAppointment >> endTime: aDateAndTime [
 "DateAndTime readYMDHMSfromDigits: aDateAndTime txt readStream"
 	endTime := aDateAndTime
+]
+
+{ #category : 'instance creation' }
+FhirAppointment >> fromDictionary: aDict [
+
+	| participant patientResId hsDict |
+	id := aDict at: #id.
+	bookingApp := aDict identifier first system.
+	bookingId := aDict identifier first value.
+	startTime := aDict at: #start.
+	endTime := aDict at: #end.
+	patientResId := (aDict at: #participant) detect: [ :p | (p at: #actor at: #reference) beginsWith: 'Patient' ].
+	"self patient: (patients at: refId)"
+	hsDict := (aDict at: #contained) detect: [ :c | (c at: 'resourceType') = 'HealthcareService' ].
+	healthService := FhirHealthService new fromDictionary: hsDict
+]
+
+{ #category : 'accessing' }
+FhirAppointment >> id [
+
+	^ id
+]
+
+{ #category : 'accessing' }
+FhirAppointment >> id: anObject [
+
+	id := anObject
 ]
 
 { #category : 'accessing' }
@@ -139,6 +186,12 @@ FhirAppointment >> initialize [
 FhirAppointment >> profile [
 
 	^ profile ifNil: [ 'https://fhir.vgregion.se/ig/scheduling/StructureDefinition/VGRSchedulingAppointment' ]
+]
+
+{ #category : 'accessing' }
+FhirAppointment >> startTime [
+
+	^ startTime
 ]
 
 { #category : 'accessing' }

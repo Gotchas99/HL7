@@ -9,6 +9,14 @@ Class {
 	#tag : 'FHIR'
 }
 
+{ #category : 'instance creation' }
+FhirResource class >> new: aResDictionary [
+
+	| classname |
+	classname := 'Fhir' , aResDictionary resourceType.
+	^ (Smalltalk globals classNamed: classname) new fromDictionary: aResDictionary
+]
+
 { #category : 'converting' }
 FhirResource >> asDictionary [
 

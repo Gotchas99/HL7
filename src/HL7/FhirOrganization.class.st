@@ -2,6 +2,7 @@ Class {
 	#name : 'FhirOrganization',
 	#superclass : 'FhirResource',
 	#instVars : [
+		'id',
 		'name',
 		'alias',
 		'hsaid'
@@ -33,6 +34,16 @@ FhirOrganization >> asDictionary [
 		at: #alias put: alias;
 		at: #identifier put: self hsaIdentifier.
 	^ dict
+]
+
+{ #category : 'instance creation' }
+FhirOrganization >> fromDictionary: aDict [
+
+	|  providedById |
+	id := aDict at: #id.
+	hsaid := aDict identifier value.
+	name := aDict name.
+	alias := aDict alias first.
 ]
 
 { #category : 'accessing' }

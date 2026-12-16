@@ -57,6 +57,10 @@ FhirPatient >> given: anObject [
 ]
 
 { #category : 'accessing' }
+FhirPatient >> id [ ^id
+]
+
+{ #category : 'accessing' }
 FhirPatient >> id:anId [
 id:=anId 
 ]
