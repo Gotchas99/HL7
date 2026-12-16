@@ -30,7 +30,7 @@ BokningHl7 >> createPatient: h7 [
 
 	| pat  |
 	pat := FhirPatient new.
-	pat patid: h7 patientId .
+	pat patId: h7 patientId .
 	pat given: h7 pid given.
 	pat family: h7 pid family.
 	^ pat

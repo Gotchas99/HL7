@@ -2,9 +2,10 @@ Class {
 	#name : 'FhirPatient',
 	#superclass : 'FhirResource',
 	#instVars : [
-		'patid',
+		'id',
 		'family',
-		'given'
+		'given',
+		'patId'
 	],
 	#category : 'HL7-FHIR',
 	#package : 'HL7',
@@ -34,6 +35,15 @@ FhirPatient >> family: anObject [
 	family := anObject
 ]
 
+{ #category : 'instance creation' }
+FhirPatient >> fromDictionary: aDict [
+
+	self id: (aDict at: #id).
+	self patId: ((aDict at: #identifier) first at: #value).
+	self given:(aDict at: #name) .
+	self family: (aDict at: #family)
+]
+
 { #category : 'accessing' }
 FhirPatient >> given [
 
@@ -47,35 +57,35 @@ FhirPatient >> given: anObject [
 ]
 
 { #category : 'accessing' }
+FhirPatient >> id:anId [
+id:=anId 
+]
+
+{ #category : 'accessing' }
 FhirPatient >> identifier [
 
-	^ self identifier: patid system: 'http://electronichealth.se/identifier/personnummer' 
+	^ self identifier: patId system: 'http://electronichealth.se/identifier/personnummer' 
 ]
 
 { #category : 'accessing' }
 FhirPatient >> ifNoneExist [ 
 
-	^'http://electronichealth.se/identifier/personnummer','|',patid 
+	^'http://electronichealth.se/identifier/personnummer','|',patId 
 ]
 
 { #category : 'accessing' }
-FhirPatient >> name [
-
-	^ Dictionary new
-		at: #family put: family;
-		at: #given put: given;
-		yourself
-
+FhirPatient >> name [ 
+^ given , ' ' , family
 ]
 
 { #category : 'accessing' }
-FhirPatient >> patid [
+FhirPatient >> patId [
 
-	^ patid
+	^ patId
 ]
 
 { #category : 'accessing' }
-FhirPatient >> patid: anObject [
+FhirPatient >> patId: anObject [
 
-	patid := anObject
+	patId := anObject
 ]

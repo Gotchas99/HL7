@@ -80,6 +80,27 @@ FhirServer >> getBookingsForPatient: aPatientID [
 ]
 
 { #category : 'data' }
+FhirServer >> getOrganization: aHsaId [
+	"/Organization?identifier=SE2321000131-E000000000102"
+
+	| cl org |
+	cl := self fhirClient.
+	cl addPath: { 'Organization' }.
+	cl
+		queryAt: 'identifier' put: aHsaId.
+	cl get.
+	org := self parseOrganization: cl contents.
+	^ org
+]
+
+{ #category : 'initialization' }
+FhirServer >> initialize [
+
+	super initialize.
+	
+]
+
+{ #category : 'data' }
 FhirServer >> parseBookingsPatient: aResultSet [
 
 	| dict entry   rawPat patients rawAppt appts rawLoc locations res participant refId   |
@@ -88,13 +109,9 @@ FhirServer >> parseBookingsPatient: aResultSet [
 
 	rawPat := entry select: [ :e | (e at: #resource at: #resourceType) = 'Patient' ].
 	patients := Dictionary new.
-	rawPat do: [ :p |
-			res := p at: #resource.
-			dict := Dictionary new.
-			dict at: #id put: (res at: #id).
-			dict at: #patNr put: ((res at: #identifier) first at: #value).
-			dict at: #name put: ((res at: #name) first at: #given) first asString , ' ' , ((res at: #name) first at: #family).
-			patients at: (dict at: #id) put: dict ].
+	rawPat do: [ :p | |pat|
+			pat := FhirPatient new fromDictionary: (p at: #resource).
+			patients at: pat id put: pat ].
 	"-------------------------------"
 	rawLoc := entry select: [ :e | (e at: #resource at: #resourceType) = 'Location' ].
 	locations := Dictionary new.
@@ -163,4 +180,16 @@ FhirServer >> parseBookingsPatient_orig: aResultSet [
 			         dict ].
 	appts := appts asSortedCollection: [ :a :b | (a at: #start) <= (b at: #start) ].
 	^ appts
+]
+
+{ #category : 'data' }
+FhirServer >> parseOrganization: aDict [
+	| item org |
+	self assert: aDict total = 1.
+	item := aDict entry first resource.
+	org := FhirOrganization new.
+	org alias: item alias first.
+	org hsaid: item identifier first value.
+	org name: item name.
+	^org
 ]

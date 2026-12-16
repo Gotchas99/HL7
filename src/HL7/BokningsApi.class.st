@@ -112,7 +112,7 @@ BokningsApi >> createAck: h7 outcome: anOutcome [
 
 	| res dict |
 	dict := Dictionary new.
-	dict at: #msh3 put: (h7 msh at: 5) last txt. 
+	dict at: #msh3 put: (h7 msh at: 5) last txt.
 	dict at: #msh4 put: (h7 msh at: 6) last txt.
 	dict at: #msh5 put: (h7 msh at: 3) last txt.
 	dict at: #msh6 put: (h7 msh at: 4) last txt.
@@ -123,7 +123,6 @@ BokningsApi >> createAck: h7 outcome: anOutcome [
 			 ifTrue: [ 'AA' ]
 			 ifFalse: [ 'NF' ]).
 	dict at: #qpd put: (h7 segment: #QPD) txt.
-	self halt.
 	res := self templateAck format: dict.
 	^ res
 ]
@@ -165,13 +164,17 @@ BokningsApi >> old_routes [
 { #category : 'routes' }
 BokningsApi >> qbp: req [
 
-	| txt h7 ack |
+	| txt h7 ack bookings pid siu_msgs resp |
 	txt := req contents.
 	h7 := (H7Parser on: txt) parse.
-	ack := self createAck: h7 outcome:true.
-	"self halt."
-	^ ack
-	"^ 'QBP responder'"
+	pid := (h7 segment: #QPD) patientId.
+	bookings := FhirServer poc getBookingsForPatient: pid.
+	ack := self createAck: h7 outcome: bookings isNotEmpty.
+	siu_msgs := 0.
+	resp := String streamContents: [ :s |
+			        s << ack.
+			        siu_msgs do: [ :msg | s << msg ] ].
+	^ resp
 ]
 
 { #category : 'server' }

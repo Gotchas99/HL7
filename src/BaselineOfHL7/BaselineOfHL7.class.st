@@ -40,10 +40,11 @@ BaselineOfHL7 >> baseline: spec [
 						requires: #( 'Teapot' ) ].	
 
 			"requires group 'deps'"
-			spec package: #HL7 with: [ spec requires: #( 'deps' ) ].
+			spec package: #HL7 with: [ spec requires: #( 'deps' ) ];
+				 package: 'HL7-Tests' with: [ spec requires: #( #HL7 ) ].
 			
 			spec
-				group: 'default' with: #( 'HL7' );
+				group: 'default' with: #( 'HL7' 'HL7-Tests');
 				group: 'deps' with: #( 'Grease' 'XMLParser' 'NeoJSON' 'NeoCSV' 'NeoConsole'  'Tealight-Web-Tools' 'Seaside3' 'Bootstrap5' ) ]
 ]
 
