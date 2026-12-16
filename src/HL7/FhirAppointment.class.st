@@ -2,7 +2,7 @@ Class {
 	#name : 'FhirAppointment',
 	#superclass : 'FhirResource',
 	#instVars : [
-		'id',
+		'patient',
 		'startTime',
 		'endTime',
 		'status',
@@ -144,7 +144,7 @@ FhirAppointment >> endTime: aDateAndTime [
 { #category : 'instance creation' }
 FhirAppointment >> fromDictionary: aDict [
 
-	| participant patientResId hsDict |
+	| patientResId hsDict |
 	id := aDict at: #id.
 	bookingApp := aDict identifier first system.
 	bookingId := aDict identifier first value.
@@ -154,18 +154,6 @@ FhirAppointment >> fromDictionary: aDict [
 	"self patient: (patients at: refId)"
 	hsDict := (aDict at: #contained) detect: [ :c | (c at: 'resourceType') = 'HealthcareService' ].
 	healthService := FhirHealthService new fromDictionary: hsDict
-]
-
-{ #category : 'accessing' }
-FhirAppointment >> id [
-
-	^ id
-]
-
-{ #category : 'accessing' }
-FhirAppointment >> id: anObject [
-
-	id := anObject
 ]
 
 { #category : 'accessing' }
@@ -180,6 +168,11 @@ FhirAppointment >> initialize [
 	super initialize.
 	participants := OrderedCollection new.
 	contained  := OrderedCollection new	
+]
+
+{ #category : 'accessing' }
+FhirAppointment >> patient:aPat [
+patient := aPat 
 ]
 
 { #category : 'accessing' }

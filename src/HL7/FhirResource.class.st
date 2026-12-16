@@ -2,7 +2,8 @@ Class {
 	#name : 'FhirResource',
 	#superclass : 'Object',
 	#instVars : [
-		'profile'
+		'profile',
+		'id'
 	],
 	#category : 'HL7-FHIR',
 	#package : 'HL7',
@@ -33,6 +34,18 @@ FhirResource >> asJson [
 	| dict |
 	dict := self asDictionary.
 	^ NeoJSONWriter toStringPretty: dict
+]
+
+{ #category : 'accessing' }
+FhirResource >> id [
+
+	^ id
+]
+
+{ #category : 'accessing' }
+FhirResource >> id: anObject [
+
+	id := anObject
 ]
 
 { #category : 'accessing' }
@@ -69,4 +82,10 @@ FhirResource >> resourceType [
 
 	"self subclassResponsibility"
 	^self class name allButFirst:4.
+]
+
+{ #category : 'accessing' }
+FhirResource >> typeId [
+
+	^ self resourceType ,'/', id
 ]

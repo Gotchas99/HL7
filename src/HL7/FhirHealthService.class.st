@@ -2,8 +2,7 @@ Class {
 	#name : 'FhirHealthService',
 	#superclass : 'FhirResource',
 	#instVars : [
-		'providedById',
-		'id'
+		'providedById'
 	],
 	#category : 'HL7-FHIR',
 	#package : 'HL7',

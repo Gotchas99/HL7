@@ -2,7 +2,6 @@ Class {
 	#name : 'FhirPatient',
 	#superclass : 'FhirResource',
 	#instVars : [
-		'id',
 		'family',
 		'given',
 		'patId'
@@ -54,15 +53,6 @@ FhirPatient >> given [
 FhirPatient >> given: anObject [
 
 	given := anObject
-]
-
-{ #category : 'accessing' }
-FhirPatient >> id [ ^id
-]
-
-{ #category : 'accessing' }
-FhirPatient >> id:anId [
-id:=anId 
 ]
 
 { #category : 'accessing' }

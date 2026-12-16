@@ -127,27 +127,20 @@ FhirServer >> initialize [
 { #category : 'data' }
 FhirServer >> parseBookingsPatient: aResultSet [
 
-	| dict entry patients rawAppt appts rawLoc locations res participant refId   |
+	| entry patients appts appt patId |
 	aResultSet total = 0 ifTrue: [ ^ #(  ) ].
 	entry := aResultSet at: #entry.
 
 	patients := Dictionary new.
-	entry select: [ :e | (e at: #resource at: #resourceType) = 'Patient' ] thenDo:
-	[ :p | |pat|
+	entry select: [ :e | (e at: #resource at: #resourceType) = 'Patient' ] thenDo: [ :p |
+			| pat |
 			pat := FhirPatient new fromDictionary: (p at: #resource).
-			patients at: pat id put: pat ].
-	"-------------------------------"
-	rawLoc := entry select: [ :e | (e at: #resource at: #resourceType) = 'Location' ].
-	locations := Dictionary new.
-	rawLoc do: [ :l |
-			res := l at: #resource.
-			dict := Dictionary new.
-			dict at: #id put: (res at: #id).
-			dict at: #name put: (res at: #name).
-			locations at: (dict at: #id) put: dict ].
-	"--------------------------------"
-	appts  := entry select: [ :e | (e at: #resource at: #resourceType) = 'Appointment' ]
-	 thenCollect: [ :a | FhirAppointment new fromDictionary: (a at: #resource)].
+			patients at: pat typeId put: pat ].
+	appts := entry
+		         select: [ :e | (e at: #resource at: #resourceType) = 'Appointment' ]
+		         thenCollect: [ :a | appt:=FhirAppointment new fromDictionary: (a at: #resource).
+						patId:= (a resource participant  detect:[:part|part actor reference beginsWith:'Patient'])actor reference.
+						appt patient: (patients at: patId).appt ].
 	appts := appts asSortedCollection: [ :a :b | (a at: #start) <= (b at: #start) ].
 	^ appts
 ]
