@@ -1,6 +1,6 @@
 Class {
 	#name : 'NpoCareDoc',
-	#superclass : 'Object',
+	#superclass : 'Npo',
 	#category : 'HL7-PatSummary',
 	#package : 'HL7',
 	#tag : 'PatSummary'
@@ -53,7 +53,7 @@ bes	Besöksanteckning' lines.
 	^ assoc asDictionary
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'flats' }
 NpoCareDoc >> fillFlat: aFlatTemplate with: aDict [
 
 	
@@ -186,7 +186,7 @@ NpoCareDoc >> parseDoc: xml [
 	^ dict
 ]
 
-{ #category : 'as yet unclassified' }
+{ #category : 'instance creation' }
 NpoCareDoc >> parseNote: aEncodedXml [
 
 	| not info title para sections |
